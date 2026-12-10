@@ -50,6 +50,7 @@ h1{font:700 clamp(34px,5.2vw,64px)/1 "Libre Caslon Text",Georgia,serif;margin:0 
 @media (max-width:860px){header{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:540px){.grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
 <div class="wrap">
@@ -68,6 +69,7 @@ h1{font:700 clamp(34px,5.2vw,64px)/1 "Libre Caslon Text",Georgia,serif;margin:0 
   <div class="foot">
     <div><div class="prog" id="prog"></div><div class="bar"><i id="pbar"></i></div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn ghost" id="howto">How to play</button>
       <button class="btn ghost" id="reset">Start over</button>
       <a class="btn" href="receipt.html">Print my receipt</a>
     </div>
@@ -76,6 +78,7 @@ h1{font:700 clamp(34px,5.2vw,64px)/1 "Libre Caslon Text",Georgia,serif;margin:0 
 </div>
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
+<script src="js/intro.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -95,6 +98,7 @@ function draw(){
   const all=LAB.stations.filter(s=>rec[s.id]&&rec[s.id].done).length;
   $('prog').textContent=`${all} of ${LAB.stations.length} complete`;$('pbar').style.width=(all/LAB.stations.length*100)+'%';
 }
+$('howto').onclick=()=>openIntro();
 let armed=false;
 $('reset').onclick=()=>{
   if(!armed){armed=true;$('reset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},4000);return}

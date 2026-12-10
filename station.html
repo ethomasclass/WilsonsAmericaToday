@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station · Wilson's America Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/station.css">
+</head>
+<body>
+<main class="stage" id="st">
+  <img class="lay" id="nowbg" alt="">
+  <img class="lay" id="oldbg" alt="">
+  <div id="slots"></div>
+  <div id="spot" class="spot"></div>
+  <div class="beam"></div>
+  <div class="label" id="label">Today</div>
+  <a class="home" href="index.html">Map</a>
+  <div class="hand" id="hand">
+    <div class="screen" id="screen">
+      <div class="view on" id="lock">
+        <div class="clock" id="clock"></div>
+        <div class="date" id="date"></div>
+        <button class="note" id="note">
+          <div class="ico" id="nico"></div>
+          <div><b id="napp"></b><span id="ntext"></span></div>
+        </button>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="view" id="app"></div>
+      <div class="tapfx" id="tapfx"></div>
+    </div>
+    <img src="assets/hand.png" alt="">
+  </div>
+  <section class="card" id="card" aria-live="polite"></section>
+  <div class="desk" id="desk"><div class="file" id="file" role="dialog" aria-modal="true"></div></div>
+  <div class="receipt" id="rcpt" aria-live="polite"></div>
+</main>
+<script src="js/slots.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/station.js"></script>
+</body>
+</html>

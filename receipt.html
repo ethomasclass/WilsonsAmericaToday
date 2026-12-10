@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My receipt · Wilson's America Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2b2116;font:15px/1.45 Inter,system-ui,sans-serif;color:#222}
+.bar{max-width:760px;margin:0 auto;padding:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{font:700 15px/1 Inter,sans-serif;background:#efe6d2;color:#2b2116;border:0;border-radius:999px;padding:12px 18px;cursor:pointer;text-decoration:none}
+.paper{max-width:760px;margin:0 auto 40px;background:#fff;padding:36px 44px;font-family:ui-monospace,Menlo,Consolas,monospace}
+h1{font:700 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:0;text-align:center}
+.c{text-align:center}
+hr{border:0;border-top:2px dashed #999;margin:16px 0}
+.st{break-inside:avoid;padding:6px 0 10px;border-bottom:1px dashed #ccc}
+.st h2{font:800 14px Inter,sans-serif;letter-spacing:.06em;margin:0 0 4px}
+.st .r{color:#6d5a40;font-size:13px}
+.st p{margin:3px 0}
+.line{font-weight:700}
+.miss{color:#999}
+.label{font:16px/1.5 "Libre Caslon Text",Georgia,serif;border:1px solid #ccc;padding:12px 14px;margin:8px 0}
+@media print{body{background:#fff}.bar{display:none}.paper{margin:0;padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="bar"><a class="btn" href="index.html">Back to the map</a><button class="btn" onclick="print()">Print or save as PDF</button></div>
+<article class="paper" id="p"></article>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script>
+{
+const d=Store.get(),rec=d.st;
+const day=new Date().toLocaleDateString([],{year:'numeric',month:'long',day:'numeric'});
+let h=`<h1>Wilson's America Today</h1><p class="c">RECEIPT · ${esc(day)}</p><p class="c">Name: ${esc(d.name)||'______________________'} &nbsp; Period: ____</p><hr><p class="c"><b>PROGRESS FOR WHOM?</b></p><hr>`;
+for(const s of LAB.stations){
+  const r=rec[s.id];
+  if(s.finale){
+    h+=`<div class="st"><h2>FINALE · ${s.name.toUpperCase()}</h2><div class="r">${s.reform}</div>`;
+    if(r&&r.done){
+      const ev=(r.evidence||[]).map(id=>LAB.stations.find(x=>x.id===id)).filter(Boolean).map(x=>x.name).join(' and ')||'none';
+      h+=`<p>My label for Wilson's portrait:</p><div class="label">${esc(r.label)}</div><p>Evidence: ${esc(ev)} receipt lines, plus: ${esc(s.facts[r.fact]||'')}</p>`;
+    } else h+=`<p class="miss">Not finished yet.</p>`;
+    h+='</div>';continue;
+  }
+  h+=`<div class="st"><h2>STATION ${s.n} · ${s.name.toUpperCase()}</h2><div class="r">${s.reform}</div>`;
+  h+=r&&r.done?`<p>As myself: ${esc(r.you)}</p><p>As ${s.gov.who}: ${esc(r.gov)}</p><p class="line">${esc(r.line)}</p>`:`<p class="miss">Not finished yet.</p>`;
+  h+='</div>';
+}
+h+=`<hr><p class="c">Every choice protected someone and cost someone.</p>`;
+document.getElementById('p').innerHTML=h;
+}
+</script>
+</body>
+</html>

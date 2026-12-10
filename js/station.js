@@ -20,7 +20,7 @@ for (const [n, [x, y, w, h]] of Object.entries(SLOTS[D.id])) {
   d.style.cssText = `left:${x / 15.7}%;top:${y / 8.83}%;width:${w / 15.7}%;height:${h / 8.83}%`;
   const halo = document.createElement("img"); halo.className = "halo"; halo.src = base + n + "3.png"; halo.alt = ""; d.appendChild(halo);
   const fr = [0, 1, 2, 3].map(f => { const i = document.createElement("img"); i.src = base + n + f + ".png"; i.alt = ""; d.appendChild(i); return i; });
-  $("slots").appendChild(d); S[n] = { el: d, fr, cx: (x + w / 2) / 1570, f: 0 }; fr[0].classList.add("on");
+  $("slots").appendChild(d); S[n] = { el: d, fr, box: [x, y, w, h], cx: (x + w / 2) / 1570, f: 0 }; fr[0].classList.add("on");
 }
 function setF(n, f, hop) {
   const s = S[n]; s.f = f; s.fr.forEach((i, k) => i.classList.toggle("on", k === f));
@@ -38,6 +38,7 @@ $("note").setAttribute("aria-label", "Open the " + D.notify.app + " notification
 let ci = 0;
 const wait = ms => new Promise(r => later(r, ms));
 function light(c) {
+  if (Room.ok) return Room.light(c);
   for (const n in S) S[n].el.classList.toggle("glow", !!c && n === c.obj);
   $("dim").classList.toggle("on", !!(c && c.obj));
   const sp = $("spot");
@@ -74,14 +75,16 @@ function jump(e) {
   tf.classList.remove("go"); void tf.offsetWidth; tf.classList.add("go"); $("note").disabled = true; $("hint").textContent = "";
   later(() => { hand.className = "hand dip"; }, 250);
   later(() => { hand.className = "hand"; }, 520);
-  later(() => { st.classList.add("jumping", "past"); for (const n in S) { const d = hit(S[n].cx); [1, 2, 3].forEach(f => later(() => setF(n, f, true), d + (f - 1) * 190)); } }, 1150);
+  if (Room.ok) later(() => Room.jump(true, 2.8), 1150);
+  else later(() => { st.classList.add("jumping", "past"); for (const n in S) { const d = hit(S[n].cx); [1, 2, 3].forEach(f => later(() => setF(n, f, true), d + (f - 1) * 190)); } }, 1150);
   relabel("1913", 2300); era("1913", 2500, 3900);
   later(firstCard, 4600);
 }
 function toToday() {
   card.classList.remove("show"); light(null); later(() => card.classList.remove("low"), 600);
-  st.classList.remove("past");
-  for (const n in S) { const d = 2800 - hit(S[n].cx) - 640; [2, 1, 0].forEach((f, k) => later(() => setF(n, f, true), Math.max(0, d) + k * 190)); }
+  if (Room.ok) Room.jump(false, 2.8);
+  else { st.classList.remove("past"); }
+  if (!Room.ok) for (const n in S) { const d = 2800 - hit(S[n].cx) - 640; [2, 1, 0].forEach((f, k) => later(() => setF(n, f, true), Math.max(0, d) + k * 190)); }
   relabel("Today", 1400); era("Today", 1500, 2700);
   later(() => { st.classList.remove("jumping"); D.finale ? openApplication() : openApp(); }, 3100);
 }
@@ -127,7 +130,7 @@ function pick2(o) {
     <div class="toWs"><b>On your worksheet, finish this line:</b><span class="pre">${esc(line)} ${esc(g.ask)}</span></div>
     <div class="row" style="margin-top:.8cqw"><button class="btn" id="redo">Try another option</button><button class="btn dark" id="fin">Print receipt line</button></div>`,
     () => {
-      later(() => $("file").querySelectorAll(".t i").forEach(i => i.style.width = i.dataset.w + "%"), 120);
+      later(() => $("file").querySelectorAll(".t i").forEach(i => i.style.transform = `scaleX(${i.dataset.w / 100})`), 120);
       $("redo").onclick = desk;
       $("fin").onclick = () => { Store.save(D.id, { done: true, you, gov, line, at: Date.now() }); receipt(line); };
     });
@@ -204,7 +207,7 @@ function hung() {
 /* start */
 function start() {
   clear(); busy = false; $("app").innerHTML = ""; $("rcpt").classList.remove("show"); $("desk").classList.remove("show"); card.classList.remove("show"); light(null);
-  st.className = "stage"; label.textContent = "Today"; for (const n in S) { S[n].el.className = "slot"; setF(n, 0); }
+  st.className = Room.ok ? "stage gl" : "stage"; if (Room.ok) Room.set({ wipe: -0.2, beam: 0, dim: 0, spotA: 0, glow: null, glowA: 0 }); label.textContent = "Today"; for (const n in S) { S[n].el.className = "slot"; setF(n, 0); }
   setView("lock"); hand.className = "hand"; const nt = $("note"); nt.classList.remove("show"); nt.disabled = false; $("hint").textContent = "";
   later(() => { hand.className = "hand up"; }, 700);
   later(() => { nt.classList.add("show"); $("hint").textContent = "Tap the notification"; }, 1700);
@@ -213,7 +216,12 @@ $("note").onclick = jump;
 const now = new Date();
 $("clock").textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, "");
 $("date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
-/* wait for every layer so nothing pops in during the jump */
-const all = [...document.querySelectorAll("#st img")].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve());
-Promise.race([Promise.all(all), new Promise(r => setTimeout(r, 3500))]).then(start);
+/* wait for every layer so nothing pops in during the jump.
+   The room is drawn on a WebGL canvas when every image is in; otherwise the plain layers are used. */
+const roomImgs = [$("nowbg"), $("oldbg"), ...Object.values(S).flatMap(s => s.fr)];
+const all = roomImgs.map(i => i.decode ? i.decode().then(() => true, () => false) : Promise.resolve(i.complete));
+Promise.race([Promise.all(all), new Promise(r => setTimeout(() => r(null), 8000))]).then(ok => {
+  if (ok && ok.every(Boolean) && !P.has("nogl")) Room.init(st, $("nowbg"), $("oldbg"), Object.entries(S).map(([n, s]) => ({ n, box: s.box, imgs: s.fr })));
+  start();
+});
 }

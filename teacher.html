@@ -32,9 +32,9 @@ a{color:#172033}
 <h1>Wilson's America Today: teacher guide</h1>
 <p class="sub">Compelling question: <b>Progress for whom?</b></p>
 <div class="note">
-<p><b>How it runs.</b> One class period, solo on Chromebooks. Students open <a href="index.html">the map</a>, type their name, and play stations 1 to 5 in any order, about 6 minutes each. The finale unlocks after all five, about 8 minutes. Students turn in the receipt from <a href="receipt.html">receipt.html</a> (print or save as PDF).</p>
+<p><b>How it runs.</b> One class period, solo on Chromebooks. Students open <a href="index.html">the map</a> and play stations 1 to 5 in any order, about 6 minutes each. The finale unlocks after all five, about 8 minutes. Students turn in the receipt from <a href="receipt.html">receipt.html</a> (print or save as PDF).</p>
 <p><b>Good to know.</b> Work saves in the student's browser only, so they should stay on one device and browser. Add <code>?unlock</code> to the map address (index.html?unlock) to open the finale early for a demo. "Start over" on the map erases saved work after a second tap.</p>
-<p><b>Grading.</b> Decisions have no wrong answer. Grade the receipt lines and the museum label on evidence: does the student name who gains and who pays, and use facts from the cards? The one item with a key is the finale form check: the answer is the photograph.</p>
+<p><b>Worksheet.</b> There is no typing in the lab. After each decision the case file shows the start of a receipt line, and students finish it on their paper worksheet. In the finale they build the museum label from picks and explain it on the worksheet.</p><p><b>Grading.</b> Decisions have no wrong answer. Grade the worksheet lines and the label explanation on evidence: does the student name who gains and who pays, and use facts from the cards? The one item with a key is the finale form check: the answer is the photograph.</p>
 </div>
 <div class="toc" id="toc"></div>
 <div id="out"></div>
@@ -61,11 +61,11 @@ document.getElementById('out').innerHTML=LAB.stations.map(s=>{
   h+=`<h3>Context cards</h3><table><tr><th style="width:26%">Card</th><th>Text</th></tr>${s.cards.map((c,k)=>`<tr><td><b>${k+1}. ${c.h}</b><br><small>${c.yr}</small></td><td>${c.p}</td></tr>`).join('')}</table>`;
   if(s.finale){
     h+=`<h3>Step 1: the 1913 form check</h3><table><tr><th>Line on the 1913 form</th><th>Feedback</th></tr>${s.form1913.map(f=>`<tr><td>${f.ok?'<b>'+f.t+' (answer)</b>':f.t}</td><td>${f.r}</td></tr>`).join('')}</table>`;
-    h+=`<h3>Step 2: the museum label</h3><p>Students pick a starting line, two receipt lines from earlier stations, and one fact from this room, then write a label of at least 15 words.</p><ul>${s.starts.map(x=>`<li>${x||'Write your own'}</li>`).join('')}</ul><div class="real"><b>Shown after.</b> ${s.epilogue}</div>`;
+    h+=`<h3>Step 2: the museum label</h3><p>Students pick a starting line, two of their earlier decisions and one fact from this room. The label is built from those picks. They explain it on the worksheet.</p><ul>${s.starts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="real"><b>Shown after.</b> ${s.epilogue}</div>`;
   } else {
     h+=`<h3>Decision 1: as yourself, on the phone</h3><p>${s.d1.q}</p><table><tr><th style="width:30%">Option</th><th>What happens</th></tr>${s.d1.options.map(o=>`<tr><td>${o.t}</td><td>${o.r}</td></tr>`).join('')}</table>${s.d1.after?`<p><i>${s.d1.after}</i></p>`:''}`;
     h+=`<h3>Decision 2: as ${s.gov.who}</h3><p>${s.gov.h}</p><table><tr><th style="width:24%">Option</th>${s.gov.meters.map(m=>`<th>${m}</th>`).join('')}<th>Result shown</th></tr>${s.gov.options.map(o=>`<tr><td><b>${o.t}</b><br><small>${o.s}</small></td>${o.m.map(v=>`<td>${M(v)}</td>`).join('')}<td>${o.r}</td></tr>`).join('')}</table>`;
-    h+=`<p></p><div class="real"><b>What really happened.</b> ${s.gov.real}</div><p><b>Receipt line:</b> "${s.gov.line.replace('{gov}','___')} ${s.gov.ask}"</p>`;
+    h+=`<p></p><div class="real"><b>What really happened.</b> ${s.gov.real}</div><p><b>Worksheet line:</b> "${s.gov.line.replace('{gov}','___')} ${s.gov.ask}"</p>`;
   }
   h+=`<h3>Discussion</h3><ol>${s.discuss.map(q=>`<li>${q}</li>`).join('')}</ol>`;
   return h;

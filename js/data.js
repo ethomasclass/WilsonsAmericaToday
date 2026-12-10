@@ -303,7 +303,7 @@ window.LAB = {
       { t: "Photograph of applicant", ok: true, r: "Right. A photograph let hiring officials see an applicant's race before anyone met them. Federal law now bans hiring by race, and today's federal job applications do not ask for a photo." },
       { t: "Signature", r: "Still required. You sign to swear your answers are true." }
     ],
-    starts: ["A reformer who made the economy fairer.", "A reformer whose progress reached only some Americans.", "A president who moved the country backward on equal rights.", ""],
+    starts: ["A reformer who made the economy fairer.", "A reformer whose progress reached only some Americans.", "A president who moved the country backward on equal rights."],
     epilogue: "In 2020 Princeton University, where Wilson had been president before entering politics, removed his name from its school of public policy because of his record on segregation. Other places kept his name. Historians still argue over how to weigh his record.",
     discuss: ["Can a president be a reformer and also move the country backward? Use two stations as evidence.", "Look at your receipt. Which of Wilson's reforms reached the most Americans, and which reached the fewest?"]
   }

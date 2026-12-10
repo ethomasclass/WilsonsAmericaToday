@@ -61,8 +61,7 @@ h1{font:700 clamp(34px,5.2vw,64px)/1 "Libre Caslon Text",Georgia,serif;margin:0 
     </div>
     <div>
       <div class="how">Each station starts with something you do on your phone today. Tap it and the room jumps back to 1913.
-        <ol><li>Read the six cards from 1913.</li><li>Decide as yourself, then as the government.</li><li>Finish your receipt line.</li></ol></div>
-      <div class="name"><label for="nm">Your name</label><input id="nm" autocomplete="off" placeholder="First and last name"></div>
+        <ol><li>Read the six cards from 1913.</li><li>Decide as yourself, then as the government.</li><li>Fill in your worksheet as you go.</li></ol></div>
     </div>
   </header>
   <div class="grid" id="grid"></div>
@@ -95,9 +94,7 @@ function draw(){
   }).join('');
   const all=LAB.stations.filter(s=>rec[s.id]&&rec[s.id].done).length;
   $('prog').textContent=`${all} of ${LAB.stations.length} complete`;$('pbar').style.width=(all/LAB.stations.length*100)+'%';
-  $('nm').value=d.name||'';
 }
-$('nm').oninput=e=>{const d=Store.get();d.name=e.target.value;Store.set(d)};
 let armed=false;
 $('reset').onclick=()=>{
   if(!armed){armed=true;$('reset').textContent='Tap again to erase everything';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},4000);return}

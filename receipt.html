@@ -34,19 +34,19 @@ hr{border:0;border-top:2px dashed #999;margin:16px 0}
 {
 const d=Store.get(),rec=d.st;
 const day=new Date().toLocaleDateString([],{year:'numeric',month:'long',day:'numeric'});
-let h=`<h1>Wilson's America Today</h1><p class="c">RECEIPT · ${esc(day)}</p><p class="c">Name: ${esc(d.name)||'______________________'} &nbsp; Period: ____</p><hr><p class="c"><b>PROGRESS FOR WHOM?</b></p><hr>`;
+let h=`<h1>Wilson's America Today</h1><p class="c">RECEIPT · ${esc(day)}</p><p class="c">Name: ______________________ &nbsp; Period: ____</p><hr><p class="c"><b>PROGRESS FOR WHOM?</b></p><hr>`;
 for(const s of LAB.stations){
   const r=rec[s.id];
   if(s.finale){
     h+=`<div class="st"><h2>FINALE · ${s.name.toUpperCase()}</h2><div class="r">${s.reform}</div>`;
     if(r&&r.done){
-      const ev=(r.evidence||[]).map(id=>LAB.stations.find(x=>x.id===id)).filter(Boolean).map(x=>x.name).join(' and ')||'none';
-      h+=`<p>My label for Wilson's portrait:</p><div class="label">${esc(r.label)}</div><p>Evidence: ${esc(ev)} receipt lines, plus: ${esc(s.facts[r.fact]||'')}</p>`;
+      const ev=(r.evidence||[]).map(id=>LAB.stations.find(x=>x.id===id)).filter(Boolean).map(x=>`<li>${esc(x.name)}: ${esc(rec[x.id].gov)}</li>`).join('');
+      h+=`<p>My label for Wilson's portrait:</p><div class="label"><b>${esc(s.starts[r.start]||'')}</b><ul>${ev}<li>${esc(s.facts[r.fact]||'')}</li></ul></div>`;
     } else h+=`<p class="miss">Not finished yet.</p>`;
     h+='</div>';continue;
   }
   h+=`<div class="st"><h2>STATION ${s.n} · ${s.name.toUpperCase()}</h2><div class="r">${s.reform}</div>`;
-  h+=r&&r.done?`<p>As myself: ${esc(r.you)}</p><p>As ${s.gov.who}: ${esc(r.gov)}</p><p class="line">${esc(r.line)}</p>`:`<p class="miss">Not finished yet.</p>`;
+  h+=r&&r.done?`<p>As myself: ${esc(r.you)}</p><p>As ${s.gov.who}: ${esc(r.gov)}</p><p class="line">${esc(r.line)} ${esc(s.gov.ask)}</p>`:`<p class="miss">Not finished yet.</p>`;
   h+='</div>';
 }
 h+=`<hr><p class="c">Every choice protected someone and cost someone.</p>`;
